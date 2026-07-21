@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "dgSpecHash": "8j+C7PnEgeg=",
+  "success": true,
+  "projectFilePath": "C:\\gcc4mbed_R107\\Kait_Sample\\KAIT_kumikomi\\WebSocketServer2\\WebSocketServer2\\WebSocketServer2.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\yoyo\\.nuget\\packages\\runtime.linux-arm.runtime.native.system.io.ports\\6.0.0\\runtime.linux-arm.runtime.native.system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\runtime.linux-arm64.runtime.native.system.io.ports\\6.0.0\\runtime.linux-arm64.runtime.native.system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\runtime.linux-x64.runtime.native.system.io.ports\\6.0.0\\runtime.linux-x64.runtime.native.system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\runtime.native.system.io.ports\\6.0.0\\runtime.native.system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\runtime.osx-arm64.runtime.native.system.io.ports\\6.0.0\\runtime.osx-arm64.runtime.native.system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\runtime.osx-x64.runtime.native.system.io.ports\\6.0.0\\runtime.osx-x64.runtime.native.system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\streamthreads\\2022.8.12.100\\streamthreads.2022.8.12.100.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\system.io.ports\\6.0.0\\system.io.ports.6.0.0.nupkg.sha512",
+    "C:\\Users\\yoyo\\.nuget\\packages\\websocket-sharp-net8.0\\1.0.3.1\\websocket-sharp-net8.0.1.0.3.1.nupkg.sha512"
+  ],
+  "logs": []
+}

@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html>
+<html>
+<title>TestPage</title>
+
+<head>
+	<!-- 文字コードの設定(UTF-8) -->
+	<meta charset="UTF-8">
+	<script src="ccchart.js" charset="utf-8"></script>
+
+	<script>
+		var chartConfig = {
+  			"config": {
+    			"title": "Sensor Data",
+		    	"type": "line",
+		    	"width": 500,
+		    	"height": 400,
+		    	"lineWidth": 2,
+		    	"minY": -1000,
+		    	"maxY": 4000,
+    			"maxWsColLen": 101,
+    			"xScaleSkip": 25,
+    			"roundDigit" : 0,
+		    	"colorSet": ["blue", "red"],
+		    	"bg" : "#000"
+  			},
+	  		"data": [
+				["Time"],
+				["PSD"],
+				["AccX"]
+    		]
+    	};
+    	var MaxColNo = chartConfig["config"].maxWsColLen-1;
+
+		function init() {
+			var i,t=0.0;
+			for(i=1;i<=MaxColNo;i++) {
+				chartConfig["data"][0][i] = Math.round(t*100)/100;
+				chartConfig["data"][1][i] = 0.0;
+				chartConfig["data"][2][i] = 0.0;
+				t += 0.1;
+			}
+			ccchart.init('chart_sample1', chartConfig);
+		}
+		window.onload=init;
+
+		// WebSocketでバイナリデータを送信する
+		function send(cmd) 
+		{
+			// 符号なし8ビット変数の配列(要素数は１)を用意
+			var binData = new Uint8Array(1);
+			// 送信したいコマンド(バイナリ）をセット
+			binData[0] = cmd & 0xFF;
+			// WebSocketでバイナリデータの配列(要素数は１)を送信
+			ws.send(binData.buffer);
+		}
+		// WebSocketでの通信を開始する
+		var ServerIP = location.hostname;	// サーバが動作しているマシンのIPアドレスになる
+		var ws = new WebSocket('ws://' + ServerIP + ':3000/robo');
+		// バイナリデータの受信ができるようにする
+		ws.binaryType = 'arraybuffer';
+        
+		// 回線が切断された時の処理    
+		ws.onclose = function(event) 
+		{
+			document.getElementById("messages").innerHTML += '回線を閉じました';
+		}
+
+		var time = 0.0;
+		
+		ws.onmessage = function (event) 
+		{
+			// データを解析するためのdataViewを生成
+			var recData = new DataView(event.data);
+			// 0番の位置から符号なし8ビットの値を読み出す
+			var cmd = recData.getUint8(0);
+			
+			if(cmd == 16)
+			{
+				// 1番の位置から符号なし16ビットの値をリトルエンディアンとして読み出す
+				var data = recData.getUint16(1,true); // (recData[2]<<8) | recData[1];
+				// 受信メッセージ表示領域にコマンドとデータを表示
+				document.getElementById("messages").innerHTML = "psd:"+data;
+
+				time += 0.1;
+				var j;
+				for(j=1; j<MaxColNo ; j++) {
+					chartConfig["data"][0][j] = chartConfig["data"][0][j+1]; 
+				}
+				chartConfig["data"][0][MaxColNo] = Math.round(time*100)/100; 
+
+				for(j=1; j<MaxColNo ; j++) {
+					chartConfig["data"][1][j] = chartConfig["data"][1][j+1];
+				}
+				chartConfig["data"][1][MaxColNo] = data;
+			}
+			else if(cmd == 17)
+			{
+				var  AccX_I16 = recData.getInt16(1, true);  // (2)の処理
+				var  AccX = AccX_I16 *9.8*2.0/32768.0;		// (3)の処理
+				document.getElementById("AccX_Data").innerHTML = "AccX:"+AccX.toFixed(2);
+
+			}
+			else if(cmd == 18)
+			{
+				var  AccY_I16 = recData.getInt16(1, true);  // (2)の処理
+				var  AccY = AccY_I16 *9.8*2.0/32768.0;		// (3)の処理
+				document.getElementById("AccY_Data").innerHTML = "AccY:"+AccY.toFixed(2);
+			}
+			
+			ccchart.init('chart_sample1', chartConfig);
+		}
+	</script>
+</head>
+<body>
+<br>
+<button id="Bt0"  onClick="send(0)">LED1 OFF</button>
+<button id="Bt1"  onClick="send(1)">LED1 ON</button>
+<button id="Bt2"  onClick="send(2)">LED2 OFF</button>
+<button id="Bt3"  onClick="send(3)">LED2 ON</button>
+<button id="Bt4"  onClick="send(4)">LED3 OFF</button>
+<button id="Bt5"  onClick="send(5)">LED3 ON</button>
+<br>
+<button id="Bt_PSD"  onClick="send(16)">PSDデータの受信</button>
+<button id="Bt_AUTO_ON"  onClick="send(32)">自動転送開始</button>
+<button id="Bt_AUTO_OFF"  onClick="send(64)">自動転送終了</button>
+<br>
+<canvas id="chart_sample1"></canvas>
+<br>
+<!-- 受信メッセージ表示用-->
+<textarea name="log" cols="40" rows="2" id="messages"></textarea>
+<br>
+<!-- 受信メッセージ表示用2-->
+<textarea name="log" cols="40" rows="2" id="AccX_Data"></textarea>
+<br>
+<!-- 受信メッセージ表示用3-->
+<textarea name="log" cols="40" rows="2" id="AccY_Data"></textarea>
+<br>
+</body>
+</html>

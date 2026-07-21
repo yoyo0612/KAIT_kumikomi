@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\gcc4mbed_R107\\Kait_Sample\\WebSocketServer2\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E0495C80-9619-485E-A835-648E9D7A3A6D}|WebSocketServer2\\WebSocketServer2.csproj|c:\\gcc4mbed_r107\\kait_sample\\websocketserver2\\websocketserver2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0495C80-9619-485E-A835-648E9D7A3A6D}|WebSocketServer2\\WebSocketServer2.csproj|solutionrelative:websocketserver2\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\gcc4mbed_R107\\Kait_Sample\\WebSocketServer2\\WebSocketServer2\\Program.cs",
+              "RelativeDocumentMoniker": "WebSocketServer2\\Program.cs",
+              "ToolTip": "C:\\gcc4mbed_R107\\Kait_Sample\\WebSocketServer2\\WebSocketServer2\\Program.cs",
+              "RelativeToolTip": "WebSocketServer2\\Program.cs",
+              "ViewState": "AgIAAFsCAAAAAAAAAAAnwJADAAAfAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-06-21T03:13:50.026Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>花札オンライン（mbed版）</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>花札オンライン（mbed版）</h1>
+
+<section>
+  <button id="start-btn">ゲーム開始</button>
+  <div id="turn-indicator"></div>
+</section>
+
+<section>
+  <h2>あなたの手札</h2>
+  <div id="my-hand" class="card-row"></div>
+</section>
+
+<section>
+  <h2>場札</h2>
+  <div id="field" class="card-row"></div>
+</section>
+
+<section>
+  <h2>あなたの取札</h2>
+  <div id="my-taken" class="card-row"></div>
+
+  <h2>相手の取札</h2>
+  <div id="opp-taken" class="card-row"></div>
+</section>
+
+<section>
+  <h2>点数</h2>
+  <div>あなたの点数: <span id="my-score">0</span></div>
+  <div>相手の点数: <span id="opp-score">0</span></div>
+</section>
+
+<section>
+  <h2>役一覧</h2>
+  <div>あなたの役:</div>
+  <ul id="my-yaku"></ul>
+
+  <div>相手の役:</div>
+  <ul id="opp-yaku"></ul>
+</section>
+
+<section>
+  <h2>こいこい / 上がり</h2>
+  <button id="koi-btn">こいこい</button>
+  <button id="agari-btn">上がり</button>
+</section>
+
+<section>
+  <h2>結果</h2>
+  <div id="result"></div>
+  <button id="restart-btn">新しいゲームを開始</button>
+</section>
+
+<script src="game.js"></script>
+
+</body>
+</html>

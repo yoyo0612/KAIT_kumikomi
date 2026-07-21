@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<title>Chart Test</title>
+
+<head>
+	<meta charset="UTF-8">
+	<script src="ccchart.js" charset="utf-8"></script>
+	<script>
+		var chartConfig = {
+  			"config": {
+    			"title": "Chart test",
+		    	"type": "line",
+		    	"width": 500,
+		    	"height": 400,
+		    	"lineWidth": 2,
+		    	"minY": -250,
+		    	"maxY": 250,
+    			"maxWsColLen": 101,
+    			"xScaleSkip": 5,
+    			"roundDigit" : 2,
+		    	"colorSet": ["blue"],
+		    	"bg" : "#000"
+  			},
+	  		"data": [
+				["Time"],
+				["data1"]
+    		]
+		};
+		var MaxColNo = chartConfig["config"].maxWsColLen-1;
+
+		function init() {
+			var i,t=0.0;
+			for(i=1;i<=MaxColNo;i++) {
+				chartConfig["data"][0][i] = Math.round(t*100)/100;
+				chartConfig["data"][1][i] = 25*t-200;
+				t += 0.1;
+			}
+			ccchart.init('chart_sample1', chartConfig);
+		}
+		
+		window.onload=init;
+	</script>
+</head>
+<body>
+<canvas id='chart_sample1'></canvas>
+</body>
+</html>

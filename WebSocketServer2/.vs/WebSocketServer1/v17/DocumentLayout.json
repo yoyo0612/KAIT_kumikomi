@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Temp\\\u5927\u5B66\u8CC7\u6599\\\u6388\u696D\u6E96\u5099\\embedded\\WebSocketServer1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{E0495C80-9619-485E-A835-648E9D7A3A6D}|WebSocketServer1\\WebSocketServer1.csproj|c:\\temp\\\u5927\u5B66\u8CC7\u6599\\\u6388\u696D\u6E96\u5099\\embedded\\websocketserver1\\websocketserver1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{E0495C80-9619-485E-A835-648E9D7A3A6D}|WebSocketServer1\\WebSocketServer1.csproj|solutionrelative:websocketserver1\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Temp\\\u5927\u5B66\u8CC7\u6599\\\u6388\u696D\u6E96\u5099\\embedded\\WebSocketServer1\\WebSocketServer1\\Program.cs",
+              "RelativeDocumentMoniker": "WebSocketServer1\\Program.cs",
+              "ToolTip": "C:\\Temp\\\u5927\u5B66\u8CC7\u6599\\\u6388\u696D\u6E96\u5099\\embedded\\WebSocketServer1\\WebSocketServer1\\Program.cs",
+              "RelativeToolTip": "WebSocketServer1\\Program.cs",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAGgAAAA0AAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2024-06-19T07:11:56.249Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
